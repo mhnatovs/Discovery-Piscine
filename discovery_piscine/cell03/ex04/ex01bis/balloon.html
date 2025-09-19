@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<title>Document</title>
+	<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+	<style>
+		div {
+			width: 200px;
+			height: 200px;
+			background-color: red;
+			border-radius: 50%;
+			cursor: pointer;
+			margin: 50px auto;
+		}
+		body {
+			padding: 300px;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+		}
+	</style>
+</head>
+<body>
+	<div id="circle"></div>
+
+	<script>
+	$(document).ready(function() {
+		let $circle = $("#circle");
+		let size = 200;
+		let colors = ["red", "green", "blue"];
+		let colorIndex = 0;
+
+		function updateCircle() {
+			$circle.css({
+				width: size + "px",
+				height: size + "px",
+				backgroundColor: colors[colorIndex]
+			});
+		}
+
+		$circle.on("click", function() {
+			size += 10;
+			if (size > 420) size = 200;
+
+			colorIndex = (colorIndex + 1) % colors.length;
+			updateCircle();
+		});
+
+		$circle.on("mouseleave", function() {
+			if (size > 200) size -= 5;
+
+			colorIndex = (colorIndex - 1 + colors.length) % colors.length;
+			updateCircle();
+		});
+
+		updateCircle();
+	});
+	</script>
+</body>
+</html>

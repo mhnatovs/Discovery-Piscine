@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Calculator</title>
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+<style>
+	body {
+		text-align: center;
+		margin-top: 100px;
+		background-color: beige;
+	}
+	select {
+		background-color: rgb(193, 186, 186);
+		font-size: larger;
+	}
+	input {
+		background-color: rgb(234, 221, 245);
+		height: 50px;
+		padding: 10px;
+		font-size: larger;
+		margin: 5px;
+	}
+</style>
+</head>
+<body>
+	<input type="text" id="left" placeholder="Left number">
+	<select id="op">
+		<option value="+">+</option>
+		<option value="-">-</option>
+		<option value="*">*</option>
+		<option value="/">/</option>
+		<option value="%">%</option>
+	</select>
+	<input type="text" id="right" placeholder="Right number">
+	<input type="submit" id="calcBtn" value="Try me!">
+
+<script>
+
+
+$(document).ready(function()
+{
+
+function calculate() {
+let a = Number($("#left").val());
+let b = Number($("#right").val());
+let op = $("#op").val();
+
+if (!Number.isInteger(a) || !Number.isInteger(b) || a < 0 || b < 0)
+{
+	alert("Error :(");
+console.log("Error :(");
+return;
+}
+
+if ((op === "/" || op === "%") && b === 0) {
+alert("It's over 9000!");
+console.log("It's over 9000!");
+return;
+}
+
+	let result;
+	switch (op) {
+		case "+": result = a + b; break;
+		case "-": result = a - b; break;
+		case "*": result = a * b; break;
+		case "/": result = a / b; break;
+		case "%": result = a % b; break;
+	}
+	alert("Result: " + result);
+	console.log("Result:", result);
+}
+
+	$("#calcBtn").on("click", function(e) {
+		e.preventDefault();//not reload the page
+		calculate();
+});
+
+
+	setInterval(function() {
+	alert("Please, use me...");
+	}, 30000);
+
+});
+</script>
+</body>
+</html>
